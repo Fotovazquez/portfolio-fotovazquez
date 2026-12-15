@@ -5,6 +5,7 @@
 @import "./ranking.css";
 @import "./marquee.css";
 @import "./promociones.css";
+@import "./allin.css";
 
 @theme {
   --color-primary: #D0BB95;

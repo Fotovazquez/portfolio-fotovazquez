@@ -1,0 +1,352 @@
+/* ========================================
+   ALL-IN GALLERY - Muro infinito de fotos (CSS Columns)
+   ======================================== */
+
+/* --- Grid Principal: CSS Columns (Masonry nativo) --- */
+#allin-grid {
+  /* Columnas responsivas - se ajustan automáticamente */
+  column-count: 1;
+  column-gap: 8px;
+  padding: 8px;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+/* Mobile: 2 columnas, márgenes 10px, espacio botón inferior */
+@media (max-width: 767px) {
+  #allin-grid {
+    column-count: 2;
+    column-gap: 6px;
+    padding: 10px 10px 90px;
+  }
+}
+
+/* Tablet: 3-4 columnas */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #allin-grid {
+    column-count: 3;
+    column-gap: 8px;
+    padding: 8px;
+  }
+}
+
+/* Desktop: 4-5 columnas */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #allin-grid {
+    column-count: 4;
+    column-gap: 10px;
+    padding: 12px;
+  }
+}
+
+/* Desktop large: 5-6 columnas */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  #allin-grid {
+    column-count: 5;
+    column-gap: 12px;
+    padding: 16px;
+  }
+}
+
+/* Ultra wide: 6-7 columnas */
+@media (min-width: 1920px) {
+  #allin-grid {
+    column-count: 6;
+    column-gap: 14px;
+    padding: 20px;
+  }
+}
+
+/* --- Items del Grid (Columnas) --- */
+.allin-item {
+  break-inside: avoid;          /* No partir items entre columnas */
+  margin-bottom: 8px;           /* Gap vertical entre items */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: inline-block;        /* Necesario para column layout */
+  width: 100%;                  /* Ocupa todo el ancho de la columna */
+  /* NO aspect-ratio: la altura viene del contenido (imagen) */
+}
+
+/* Ajuste margin-bottom por breakpoint para consistencia */
+@media (max-width: 767px) {
+  .allin-item { margin-bottom: 6px; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .allin-item { margin-bottom: 10px; }
+}
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .allin-item { margin-bottom: 12px; }
+}
+@media (min-width: 1920px) {
+  .allin-item { margin-bottom: 14px; }
+}
+
+/* --- Imágenes: SIEMPRE completas, sin recortes --- */
+.allin-img {
+  display: block;
+  width: 100%;           /* Ancho de la columna */
+  height: auto;          /* Alto automático = aspect-ratio natural */
+  max-width: none;       /* Sin límites artificiales */
+  max-height: none;      /* Sin límites artificiales */
+  object-fit: cover;     /* Solo por si acaso, pero height:auto lo hace innecesario */
+  border-radius: 8px;    /* Mismo radio que contenedor */
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.allin-img.loaded {
+  opacity: 1;
+}
+
+/* --- Contenedor de imagen (ya no es enlace) --- */
+.allin-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  /* Sin cursor pointer, sin hover effects de enlace */
+  transition: 
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reflejo sutil inferior (siempre visible) */
+.allin-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 35%;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.015) 50%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Capa de brillo (sheen) - inicialmente invisible */
+.allin-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(208, 187, 149, 0.18) 50%,
+    rgba(255, 255, 255, 0.06) 60%,
+    transparent 75%
+  );
+  transform: translateX(-200%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* ESTADO ACTIVO: Animación de brillo automático */
+.allin-link.allin-sheen-active .allin-sheen {
+  opacity: 1;
+  animation: allin-sheen-sweep 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes allin-sheen-sweep {
+  0% {
+    transform: translateX(-200%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+/* Skeleton loading state */
+.allin-link.skeleton {
+  background: #1a1a1a;
+  /* Height mínima para skeleton mientras carga */
+  min-height: 100px;
+}
+
+.allin-link.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(208, 187, 149, 0.06),
+    transparent
+  );
+  animation: allin-shimmer 1.5s infinite;
+}
+
+@keyframes allin-shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .allin-sheen,
+  .allin-link.allin-sheen-active .allin-sheen,
+  .allin-link.skeleton::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* --- Botón Volver - Desktop (esquina superior izquierda) --- */
+.allin-back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #D0BB95;
+  background: rgba(19, 19, 19, 0.88);
+  border: 1px solid rgba(208, 187, 149, 0.25);
+  border-radius: 100px;
+  backdrop-filter: blur(12px);
+  text-decoration: none;
+  transition: 
+    all 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s,
+    background 0.2s;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.allin-back:hover {
+  opacity: 1;
+  border-color: rgba(208, 187, 149, 0.6);
+  background: rgba(19, 19, 19, 0.95);
+  transform: translateX(-3px);
+  box-shadow: 
+    0 4px 20px -4px rgba(208, 187, 149, 0.2),
+    0 0 0 1px rgba(208, 187, 149, 0.15);
+}
+
+.allin-back:focus-visible {
+  outline: none;
+  border-color: #D0BB95;
+  box-shadow: 0 0 0 3px rgba(208, 187, 149, 0.3);
+}
+
+.allin-back svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.allin-back:hover svg {
+  transform: translateX(-2px);
+}
+
+/* --- Botón Volver - Mobile (fixed bottom center) --- */
+.allin-back-mobile {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #131313;
+  background: #D0BB95;
+  border: none;
+  border-radius: 100px;
+  box-shadow: 
+    0 4px 20px -4px rgba(208, 187, 149, 0.5),
+    0 0 0 1px rgba(208, 187, 149, 0.3);
+  text-decoration: none;
+  transition: 
+    all 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s;
+  white-space: nowrap;
+}
+
+.allin-back-mobile:hover {
+  background: #e4cfb0;
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 
+    0 6px 28px -4px rgba(208, 187, 149, 0.6),
+    0 0 0 1px rgba(208, 187, 149, 0.4);
+}
+
+.allin-back-mobile:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px #D0BB95,
+    0 6px 28px -4px rgba(208, 187, 149, 0.6);
+}
+
+.allin-back-mobile svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .allin-back-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .allin-back {
+    top: 12px;
+    left: 12px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+}
+
+/* --- Reducir animaciones si el usuario lo prefiere (botones) --- */
+@media (prefers-reduced-motion: reduce) {
+  .allin-back,
+  .allin-back-mobile {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  
+  .allin-back:hover,
+  .allin-back-mobile:hover {
+    transform: none;
+  }
+}

@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/Fotovazquez/portfolio-fotovazquez#readme",
   "devDependencies": {
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.2.1"
   },
   "dependencies": {
