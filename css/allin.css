@@ -95,6 +95,14 @@
   opacity: 0;
   will-change: transform, opacity;
   transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Prevenir menú contextual, selección y drag */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;  /* Prevenir menú en iOS long-press */
+  -webkit-user-drag: none;      /* Prevenir drag en WebKit */
+  pointer-events: auto;         /* Permitir eventos para lightbox si se añade */
 }
 
 .allin-img.loaded {
@@ -269,7 +277,7 @@
   transform: translateX(-2px);
 }
 
-/* --- Botón Volver - Mobile (fixed bottom center) --- */
+/* --- Botón Volver - Mobile (fixed bottom center) - Same style as desktop --- */
 .allin-back-mobile {
   position: fixed;
   bottom: 16px;
@@ -279,47 +287,53 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 10px 16px;
   font-family: 'Comfortaa', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: #131313;
-  background: #D0BB95;
-  border: none;
+  color: #D0BB95;
+  background: rgba(19, 19, 19, 0.88);
+  border: 1px solid rgba(208, 187, 149, 0.25);
   border-radius: 100px;
-  box-shadow: 
-    0 4px 20px -4px rgba(208, 187, 149, 0.5),
-    0 0 0 1px rgba(208, 187, 149, 0.3);
+  backdrop-filter: blur(12px);
   text-decoration: none;
-  transition: 
+  transition:
     all 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s;
+    border-color 0.2s,
+    background 0.2s;
+  opacity: 0.8;
   white-space: nowrap;
 }
 
 .allin-back-mobile:hover {
-  background: #e4cfb0;
-  transform: translateX(-50%) translateY(-2px);
-  box-shadow: 
-    0 6px 28px -4px rgba(208, 187, 149, 0.6),
-    0 0 0 1px rgba(208, 187, 149, 0.4);
+  opacity: 1;
+  border-color: rgba(208, 187, 149, 0.6);
+  background: rgba(19, 19, 19, 0.95);
+  transform: translateX(-50%) translateX(-3px);
+  box-shadow:
+    0 4px 20px -4px rgba(208, 187, 149, 0.2),
+    0 0 0 1px rgba(208, 187, 149, 0.15);
 }
 
 .allin-back-mobile:focus-visible {
   outline: none;
-  box-shadow: 
-    0 0 0 3px #D0BB95,
-    0 6px 28px -4px rgba(208, 187, 149, 0.6);
+  border-color: #D0BB95;
+  box-shadow: 0 0 0 3px rgba(208, 187, 149, 0.3);
 }
 
 .allin-back-mobile svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   stroke: currentColor;
-  stroke-width: 2.5;
+  stroke-width: 2;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.allin-back-mobile:hover svg {
+  transform: translateX(-2px);
 }
 
 @media (min-width: 768px) {
@@ -330,10 +344,7 @@
 
 @media (max-width: 767px) {
   .allin-back {
-    top: 12px;
-    left: 12px;
-    padding: 8px 12px;
-    font-size: 11px;
+    display: none;
   }
 }
 

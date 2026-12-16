@@ -38,7 +38,7 @@
   </head>
 
   <body class="selection:bg-primary selection:text-black bg-bg-dark text-white font-sans">
-    <!-- Botón Volver - Desktop -->
+    <!-- Botón Volver - Desktop (hidden on mobile) -->
     <a href="/" class="allin-back" aria-label="Volver al inicio">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="19" y1="12" x2="5" y2="12"></line>
@@ -55,6 +55,33 @@
       </svg>
       <span>Volver</span>
     </a>
+
+    <!-- Script para prevenir click derecho y menú contextual en imágenes -->
+    <script>
+      // Prevenir menú contextual (click derecho en desktop, long-press en móvil)
+      document.addEventListener('contextmenu', function(e) {
+        if (e.target.tagName === 'IMG' && e.target.closest('#allin-grid')) {
+          e.preventDefault();
+          return false;
+        }
+      }, { passive: false });
+
+      // Prevenir selección de imágenes
+      document.addEventListener('selectstart', function(e) {
+        if (e.target.tagName === 'IMG' && e.target.closest('#allin-grid')) {
+          e.preventDefault();
+          return false;
+        }
+      }, { passive: false });
+
+      // Prevenir drag de imágenes
+      document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'IMG' && e.target.closest('#allin-grid')) {
+          e.preventDefault();
+          return false;
+        }
+      }, { passive: false });
+    </script>
 
     <!-- Header minimalista -->
     <header aria-label="Galería All In" class="max-w-7xl mx-auto px-8 py-12">
